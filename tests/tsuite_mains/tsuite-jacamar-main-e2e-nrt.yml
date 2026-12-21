@@ -1,0 +1,49 @@
+RUN:
+  WORKFLOW: end-to-end
+  ENVIRONMENT: intel
+  PROCESSOR_UNIT: cpu
+  TYPE: research
+MODEL:
+  NAME: ifs-fesom
+  SIMULATION: ifs-fesom-story-nudging-hist-tco79
+  GRID_ATM: tco79l137
+  VERSION: DE_CY48R1.0_climateDT_20260910
+CONFIGURATION:
+  DATA_PORTFOLIO: full
+  NRT: 'True'
+  ADDITIONAL_JOBS:
+    AQUA: 'True'
+    DQC: 'True'
+    LRA: 'True'
+    SYNC_LRA: 'True'
+    TRANSFER: 'True'
+    WIPE: 'True'
+    BACKUP: 'True'
+    CLEAN_RESTARTS: 'True'
+    CLEAN: 'True'
+  WIPE:
+    DOIT: 'True'
+EXPERIMENT:
+  DATELIST: 20170101 #Startdate
+  MEMBERS: fc0 fc1
+  CHUNKSIZEUNIT: month
+  SPLITSIZEUNIT: day
+  CHUNKSIZE: 1
+  NUMCHUNKS: 2
+  CALENDAR: standard
+APP:
+  ENERGY_INDICATORS: 'True'
+  ENERGY_INDICATORS_CLEAN_OPA: 'True'
+  WILDFIRES_FWI: 'True'
+  WILDFIRES_FWI_CLEAN_OPA: 'True'
+  WILDFIRES_WISE: 'True'
+  WILDFIRES_WISE_CLEAN_OPA: 'True'
+  HYDROLAND: 'True'
+  HYDROLAND_CLEAN_OPA: 'True'
+  HYDROMET: 'True'
+  HYDROMET_CLEAN_OPA: 'True'
+  OBSALL: 'True'
+  OBSALL_CLEAN_OPA: 'True'
+JOBS:
+  TRANSFER:
+    WALLCLOCK: '01:30'

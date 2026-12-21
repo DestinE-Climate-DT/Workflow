@@ -1,0 +1,6 @@
+# NRT override for CLEAN_RESTARTS: keep every month-end restart (dated the 1st)
+# out of the daily ones on scratch, and back up only the year ends.
+CONFIGURATION:
+  RESTARTS:
+    KEEP_BOUNDARY: "month"
+    BACKUP_BOUNDARY: "year"

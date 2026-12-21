@@ -1,0 +1,9 @@
+HYDROMET:
+  RUN_FREQUENCY: day
+  IN_DATA_VERSION: '1.3'
+  GRID: "0.1/0.1"
+JOBS:
+  APP_HYDROMET:
+    RUNNING: chunk
+    SPLITS: auto
+    WALLCLOCK: "00:20"

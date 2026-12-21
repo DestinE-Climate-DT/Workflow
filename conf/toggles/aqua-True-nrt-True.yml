@@ -1,0 +1,10 @@
+# NRT: AQUA needs two months of data, so it starts at chunk 2.
+AQUA:
+  ANALYSIS_CONFIG: "%HPCROOTDIR%/.aqua/analysis/config.aqua-analysis.storylines.yaml"
+JOBS:
+  AQUA_ANALYSIS:
+    FREQUENCY: 1
+    DELAY: 1
+    DEPENDENCIES: AQUA_SETUP LRA_GENERATOR AQUA_ANALYSIS-1
+  AQUA_PUSH:
+    DELAY: 1

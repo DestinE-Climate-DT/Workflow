@@ -1,0 +1,8 @@
+WILDFIRES_FWI:
+  RUN_FREQUENCY: day
+  GRID: "0.1/0.1"
+JOBS:
+  APP_WILDFIRES_FWI:
+    RUNNING: chunk
+    SPLITS: auto
+    WALLCLOCK: "00:20"

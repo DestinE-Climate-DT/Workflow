@@ -1,0 +1,12 @@
+JOBS:
+  OPA_CLEAN_HYDROLAND:
+    DEPENDENCIES: APP_HYDROLAND
+    FREQUENCY: 24
+    FILE: "templates/clean_opa.sh"
+    RUNNING: chunk
+    WALLCLOCK: '01:00'
+    PLATFORM: "%DEFAULT.HPCARCH%-login"
+    TOTALJOBS: 1
+    CHECK: on_submission
+    RETRIALS: 1
+    NOTIFY_ON: FAILED

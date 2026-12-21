@@ -1,0 +1,23 @@
+JOBS:
+  CLEAN_RESTARTS:
+    DEPENDENCIES: SIM+3 DQC_FULL BACKUP
+    FILE: templates/clean_restarts.sh
+    PLATFORM: '%DEFAULT.HPCARCH%'
+    running: chunk
+    NODES: 1
+    TASKS: 1
+    THREADS: 1
+    PARTITION: '%CURRENT_CLEAN_PARTITION%'
+    EXCLUSIVE: false
+    MEMORY: ""
+    WALLCLOCK: '02:00'
+    CHECK: on_submission
+    NOTIFY_ON: FAILED
+CONFIGURATION:
+  RESTARTS:
+    KEEP_EVERY: 12
+    KEEP_LAST: 3
+    # Calendar restarts: none, month or year; KEEP_MONTHS ("1 7") overrides
+    KEEP_BOUNDARY: "none"
+    KEEP_MONTHS: ""
+    KEEP_YEARS: 1

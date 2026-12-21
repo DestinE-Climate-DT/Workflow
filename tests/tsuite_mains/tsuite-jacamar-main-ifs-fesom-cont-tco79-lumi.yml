@@ -1,0 +1,32 @@
+RUN:
+  WORKFLOW: model
+  ENVIRONMENT: intel
+  PROCESSOR_UNIT: cpu
+  TYPE: research
+MODEL:
+  NAME: ifs-fesom
+  SIMULATION: ifs-fesom-baseline-cont-tco79
+  GRID_ATM: tco79l137
+  VERSION: DE_CY48R1.0_climateDT_20260910
+  RAPS_MIR_CACHE_PATH: /projappl/project_465002727/models/ifs-fesom/mir_cache
+  RAPS_MIR_FESOM_CACHE_PATH: /projappl/project_465002727/models/ifs-fesom/inputs/multio_mir_cache/fesom
+CONFIGURATION:
+  DATA_PORTFOLIO: full
+  ADDITIONAL_JOBS:
+    TRANSFER: 'True'
+    BACKUP: 'False'
+    WIPE: 'True'
+    MEMORY_CHECKER: 'False'
+    SIZE_CHECK: 'False'
+    DQC: 'True'
+    CLEAN: 'False'
+    AQUA: 'True'
+    LRA: 'True'
+    SYNC_LRA: 'True'
+  WIPE:
+    DOIT: 'True'
+JOBS:
+  TRANSFER:
+    WALLCLOCK: '01:30'
+  AQUA_ANALYSIS:
+    WALLCLOCK: 02:00

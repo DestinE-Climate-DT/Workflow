@@ -1,0 +1,8 @@
+OBSALL:
+  RUN_FREQUENCY: day
+  GRID: "0.1/0.1"
+JOBS:
+  APP_OBSALL:
+    RUNNING: chunk
+    SPLITS: auto
+    WALLCLOCK: "00:20"

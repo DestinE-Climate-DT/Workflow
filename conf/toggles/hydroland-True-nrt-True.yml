@@ -1,0 +1,12 @@
+HYDROLAND:
+  RUN_FREQUENCY: day
+  GRID: "0.1/0.1"
+  AREA: "83.95/-180/-56/180"
+  STAT: "raw"
+  STAT_FREQ: "hourly"
+JOBS:
+  APP_HYDROLAND:
+    RUNNING: chunk
+    SPLITS: auto
+    WALLCLOCK: "00:30"
+    NODES: 1 # a 10 km day fits one node; 5 km needs 3

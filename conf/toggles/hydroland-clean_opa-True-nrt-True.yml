@@ -1,0 +1,5 @@
+# NRT override for OPA_CLEAN: clean after every monthly chunk, once all daily
+# APP splits of the chunk have finished.
+JOBS:
+  OPA_CLEAN_HYDROLAND:
+    FREQUENCY: 1

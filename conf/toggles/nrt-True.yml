@@ -1,0 +1,14 @@
+JOBS:
+  SIM:
+    SPLITS: auto
+    DEPENDENCIES:
+      INI:
+      SIM:
+        SPLITS_FROM:
+          ALL:
+            SPLITS_TO: previous
+      SIM-1: {}
+EXPERIMENT:
+  SPLITSIZEUNIT: day
+  # Force one simulation day per split.
+  SPLITSIZE: 1

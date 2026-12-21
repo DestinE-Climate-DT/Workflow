@@ -1,0 +1,26 @@
+[submodule "dvc-cache-de340"]
+	path = dvc-cache-de340
+	url = https://earth.bsc.es/gitlab/kkeller/dvc-cache-de340.git
+[submodule "ifs-nemo"]
+	path = ifs-nemo
+	url = ssh://git@git.ecmwf.int/de/ifs-bundle.git
+[submodule "nemo"]
+	path = nemo
+	url = https://earth.bsc.es/gitlab/ces/hpc-for-es-team/nemo-build.git
+[submodule "data-portfolio"]
+	path = data-portfolio
+	url = https://earth.bsc.es/gitlab/digital-twins/de_340-2/data-portfolio.git
+[submodule "data_pipelines"]
+	path = data_pipelines
+	url = https://earth.bsc.es/gitlab/es/climatedt-emulator-internal.git
+[submodule "model_serving_flow"]
+	path = model_serving_flow
+	url = https://gitlab.earth.bsc.es/digital-twins/de_393/model_serving_flow
+[submodule "icon/icon_destine_phase2_v1.2.3_cce20"]
+	path = icon/icon_destine_phase2_v1.2.3_cce20
+	url = git@gitlab.dkrz.de:icon/icon-mpim.git
+	shallow = true
+[submodule "icon/yaco_destine_phase2_1.1.1_cce20"]
+	path = icon/yaco_destine_phase2_1.1.1_cce20
+	url = git@gitlab.dkrz.de:mpim-sw/yaco.git
+	shallow = true

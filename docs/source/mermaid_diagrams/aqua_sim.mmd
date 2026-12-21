@@ -1,0 +1,153 @@
+   flowchart TD
+
+   %% ============================================================
+   %% SETUP
+   %% ============================================================
+
+   AQUA_SETUP([AQUA_SETUP])
+   REMOTE_SETUP([REMOTE_SETUP])
+
+   REMOTE_SETUP --> AQUA_SETUP
+
+   %% ============================================================
+   %% CHUNK 1
+   %% ============================================================
+
+   SIM1[SIM_1]
+   GRID[AQUA_GRID_BUILD<br/>Optional]
+   DQC1[DQC_BASIC_1]
+   LRA1[LRA_GENERATOR_1]
+
+   REMOTE_SETUP --> SIM1
+   GRID --> LRA1
+   SIM1 --> DQC1
+   DQC1 --> LRA1
+
+   AQUA_SETUP --> LRA1
+   DQC1 --> GRID
+   AQUA_SETUP --> GRID
+
+   %% ============================================================
+   %% CHUNKS 2-11
+   %% ============================================================
+
+   SIM2[SIM_2]
+   SIMX[...]
+
+   DQC2[DQC_BASIC_2]
+   DQCX[...]
+
+   LRA2[LRA_GENERATOR_2]
+   LRAX[...]
+
+   SIM1 --> SIM2
+   SIM2 --> SIMX
+   SIM2 --> DQC2
+   DQC2 --> LRA2
+   LRA1 --> LRA2
+   SIMX --> DQCX
+   DQCX --> LRAX
+   LRA2 --> LRAX
+
+
+   %% ============================================================
+   %% CHUNK 12
+   %% ============================================================
+
+   SIM12[SIM_12]
+   DQC12[DQC_BASIC_12]
+   LRA12[LRA_GENERATOR_12]
+
+   SIMX --> SIM12
+   SIM12 --> DQC12
+   DQC12 --> LRA12
+
+   LRAX --> LRA12
+
+
+   %% ============================================================
+   %% AQUA ANALYSIS
+   %% FREQUENCY = 12
+   %% ============================================================
+
+   ANALYSIS12[\AQUA_ANALYSIS_12\]
+
+   LRA12 --> ANALYSIS12
+
+
+   %% ============================================================
+   %% AQUA PUSH
+   %% Same frequency as AQUA_ANALYSIS
+   %% ============================================================
+
+   PUSH12[\AQUA_PUSH_12\]
+
+   ANALYSIS12 --> PUSH12
+
+
+   %% ============================================================
+   %% NEXT ANALYSIS INTERVAL
+   %% ============================================================
+
+   LRA24[LRA_GENERATOR_24]
+   ANALYSIS24[\AQUA_ANALYSIS_24\]
+   PUSH24[\AQUA_PUSH_24\]
+   SIM24[SIM_24]
+   DQC24[DQC_BASIC_24]
+   SIMX2[...]
+   DQCX2[...]
+   LRAX2[...]
+
+   SIM12 --> SIMX2
+   SIMX2 --> SIM24
+   SIMX2 --> DQCX2
+   DQCX2 --> LRAX2
+   SIM24 --> DQC24
+   DQC24 --> LRA24
+   LRA12 --> LRAX2
+   LRAX2 --> LRA24
+   LRA24 --> ANALYSIS24
+   ANALYSIS12 --> ANALYSIS24
+   ANALYSIS24 --> PUSH24
+
+
+   %% ============================================================
+   %% OPTIONAL SYNC-LRA PATH
+   %% ============================================================
+
+   SYNC[SYNC_LRA<br/>Optional]
+
+   LRA24 --> SYNC
+   ANALYSIS24 --> SYNC
+
+   UPDATE[UPDATE_CATALOG<br/>Optional]
+
+   SYNC --> UPDATE
+
+   PUSH_UPDATED[PUSH_UPDATED_CATALOG<br/>Optional]
+
+   UPDATE --> PUSH_UPDATED
+
+
+   %% ============================================================
+   %% STYLE
+   %% ============================================================
+
+   classDef setup fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A,stroke-width:2px;
+   classDef simulation fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:2px;
+   classDef dqc fill:#FEF9C3,stroke:#CA8A04,color:#713F12,stroke-width:2px;
+   classDef lra fill:#FFEDD5,stroke:#EA580C,color:#7C2D12,stroke-width:2px;
+   classDef analysis fill:#FFE4E6,stroke:#E11D48,color:#881337,stroke-width:2px;
+   classDef push fill:#F3E8FF,stroke:#9333EA,color:#581C87,stroke-width:2px;
+
+
+   classDef optional fill:#F8FAFC,stroke:#64748B,color:#334155,stroke-width:2px,stroke-dasharray:5 5;
+
+   class REMOTE_SETUP,AQUA_SETUP setup;
+   class SIM1,SIM2,SIM3,SIMX,SIM12,SIM24,SIMX2 simulation;
+   class DQC1,DQC2,DQC3,DQCX,DQC12,DQC24,DQCX2 dqc;
+   class LRA1,LRA2,LRA3,LRAX,LRA11,LRA12,LRA24,LRAX2 lra;
+   class ANALYSIS12,ANALYSIS24 analysis;
+   class PUSH12,PUSH24 push;
+   class GRID,SYNC,UPDATE,PUSH_UPDATED optional;
+   class PREV_EXP previous;

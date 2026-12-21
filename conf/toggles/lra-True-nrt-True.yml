@@ -1,0 +1,13 @@
+# NRT override for the LRA: MULTIO monthly statistics do not survive the daily
+# restart, so the clmn monthly mean holds only the month's last day. Read the
+# hourly/daily FDB streams instead and let AQUA compute the monthly mean.
+# Surface and pressure levels must be hourly: the daily sfc profile has two
+# parameters only. Requires the full data portfolio.
+AQUA:
+  SOURCE_SFC: "hourly-%AQUA.RESOLUTION_ATM%-sfc"
+  SOURCE_PL: "hourly-%AQUA.RESOLUTION_ATM%-pl"
+  SOURCE_O2D: "daily-%AQUA.RESOLUTION_OCE%-o2d"
+  SOURCE_O3D: "daily-%AQUA.RESOLUTION_OCE%-o3d"
+JOBS:
+  LRA_GENERATOR:
+    WALLCLOCK: "02:00"
